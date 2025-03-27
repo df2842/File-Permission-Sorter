@@ -7,6 +7,7 @@
 #include <dirent.h>
 #include <sys/stat.h>
 
+char perm_chars[] = {'r', 'w', 'x'};
 int perms_bits[] = {S_IRUSR, S_IWUSR, S_IXUSR, S_IRGRP, S_IWGRP, S_IXGRP, S_IROTH, S_IWOTH, S_IXOTH};
 
 void pfind(char *path, char *target_perms)
@@ -114,7 +115,6 @@ int main(int argc, char **argv)
         fprintf(stderr, "Error: Permissions string '%s' is invalid.\n", perms);
         return EXIT_FAILURE;
     }
-    char perm_chars[] = {'r', 'w', 'x'};
     for (int i = 0; i < 3; i++)
     {
         for (int j = i; j < 9; j += 3)
