@@ -83,7 +83,7 @@ int main(int argc, char **argv)
                 perms = optarg;
                 break;
             case 'h':
-                printf("Usage: ./pfind -d <directory> -p <permissions string> [-h]\n");
+                printf("Usage: %s -d <directory> -p <permissions string> [-h]\n", argv[0]);
                 return EXIT_SUCCESS;
             case '?':
                 fprintf(stderr, "Error: Unknown option '-%c' received.\n", optopt);
@@ -95,7 +95,7 @@ int main(int argc, char **argv)
 
     if (optind == 1)
     {
-        printf("Usage: ./pfind -d <directory> -p <permissions string> [-h]\n");
+        printf("Usage: %s -d <directory> -p <permissions string> [-h]\n", argv[0]);
         return EXIT_FAILURE;
     }
 
