@@ -58,7 +58,7 @@ int main(int argc, char **argv)
         close(sort_to_spfind[0]);
         close(sort_to_spfind[1]);
 
-        if (execlp("sort", "sort") < 0)
+        if (execlp("sort", "sort", NULL) < 0)
         {
             fprintf(stderr, "Error: sort failed.");
             return EXIT_FAILURE;
@@ -72,7 +72,8 @@ int main(int argc, char **argv)
     char buffer[PATH_MAX + 1];
     char *read_ptr = buffer;
     int matches = 0;
-    while ((ssize_t count = read(sort_to_spfind[0], read_ptr, 1)) != 0)
+    ssize_t count;
+    while ((count = read(sort_to_spfind[0], read_ptr, 1)) != 0)
     {
         if (count < 0)
         {
