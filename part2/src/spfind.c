@@ -4,6 +4,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include <limits.h>
+#include <string.h>
 
 int main(int argc, char **argv)
 {
