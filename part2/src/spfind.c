@@ -111,7 +111,7 @@ int main(int argc, char **argv)
     waitpid(pid_pfind, &status, 0);
     wait(NULL);
 
-    if ((WIFEXITED(status) && WEXITSTATUS(status) == 0) || is_usage_msg == 0)
+    if (WIFEXITED(status) && WEXITSTATUS(status) == 0 && is_usage_msg == 0)
     {
         printf("Total matches: %d\n", matches);
     }
