@@ -21,13 +21,13 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    pid_t pid;
-    if ((pid = fork()) < 0)
+    pid_t pid_pfind;
+    if ((pid_pfind = fork()) < 0)
     {
         fprintf(stderr, "Error: fork() failed. %s.\n", strerror(errno));
         return EXIT_FAILURE;
     }
-    else if (pid == 0)
+    else if (pid_pfind == 0)
     {
         dup2(pfind_to_sort[1], STDOUT_FILENO);
 
@@ -43,12 +43,13 @@ int main(int argc, char **argv)
         }
     }
 
-    if ((pid = fork()) < 0)
+    pid_t pid_sort;
+    if ((pid_sort = fork()) < 0)
     {
         fprintf(stderr, "Error: fork() failed. %s.\n", strerror(errno));
         return EXIT_FAILURE;
     }
-    else if (pid == 0)
+    else if (pid_sort == 0)
     {
         dup2(pfind_to_sort[0], STDIN_FILENO);
         dup2(sort_to_spfind[1], STDOUT_FILENO);
@@ -96,10 +97,17 @@ int main(int argc, char **argv)
 
     close(sort_to_spfind[0]);
 
-    printf("Total matches: %d\n", matches);
+    int status;
+    waitpid(pid_pfind, &status, 0);
+    wait(NULL);
 
-    wait(NULL);
-    wait(NULL);
+    if (WIFEXITED(status))
+    {
+        if (WEXITSTATUS(status) == 0)
+        {
+            printf("Total matches: %d\n", matches);
+        }
+    }
 
     return EXIT_SUCCESS;
 }
