@@ -38,7 +38,7 @@ int main(int argc, char **argv)
 
         if (execv("./pfind", argv) < 0)
         {
-            fprintf(stderr, "Error: pfind failed.");
+            fprintf(stderr, "Error: pfind failed.\n");
             return EXIT_FAILURE;
         }
     }
@@ -61,7 +61,7 @@ int main(int argc, char **argv)
 
         if (execlp("sort", "sort", NULL) < 0)
         {
-            fprintf(stderr, "Error: sort failed.");
+            fprintf(stderr, "Error: sort failed.\n");
             return EXIT_FAILURE;
         }
     }
