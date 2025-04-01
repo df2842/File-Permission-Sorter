@@ -73,6 +73,7 @@ int main(int argc, char **argv)
     char buffer[PATH_MAX + 1];
     char *read_ptr = buffer;
     int matches = 0;
+    int is_usage_msg = 0;
     ssize_t count;
     while ((count = read(sort_to_spfind[0], read_ptr, 1)) != 0)
     {
@@ -84,6 +85,15 @@ int main(int argc, char **argv)
 
         if (*read_ptr++ == '\n')
         {
+            if (matches == 0)
+            {
+                *read_ptr = '\0';
+                if (strcmp(buffer, "Usage: ./spfind -d <directory> -p <permissions string> [-h]\n") == 0)
+                {
+                    is_usage_msg = 1;
+                }
+            }
+
             if (write(STDOUT_FILENO, buffer, read_ptr - buffer) < 0)
             {
                 fprintf(stderr, "Error: write() failed. %s.\n", strerror(errno));
@@ -101,12 +111,9 @@ int main(int argc, char **argv)
     waitpid(pid_pfind, &status, 0);
     wait(NULL);
 
-    if (WIFEXITED(status))
+    if ((WIFEXITED(status) && WEXITSTATUS(status) == 0) || is_usage_msg == 0)
     {
-        if (WEXITSTATUS(status) == 0)
-        {
-            printf("Total matches: %d\n", matches);
-        }
+        printf("Total matches: %d\n", matches);
     }
 
     return EXIT_SUCCESS;
